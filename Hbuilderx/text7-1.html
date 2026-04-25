@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM操作实验</title>
+    <style>
+        
+        div, p, span, button {
+            margin: 15px 0;
+            font-size: 20px;
+        }
+        button {
+            padding: 5px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="myDiv">我是div元素</div>
+    <p>我是p段落</p>
+    <span id="mySpan">我是span标签</span>
+    <button id="btn">点击修改内容</button>
+
+    <script>
+        
+        // getElementById
+        const divEle = document.getElementById('myDiv');
+        // getElementsByTagName
+        const pList = document.getElementsByTagName('p');
+        const pEle = pList[0];
+        // querySelector
+        const spanEle = document.querySelector('#mySpan');
+        const btnEle = document.querySelector('#btn');
+
+        
+        btnEle.onclick = function() {
+            
+            divEle.innerText = 'DOM修改后的div内容';
+            divEle.style.color = 'red';
+            divEle.style.backgroundColor = '#f0f0f0';
+
+            
+            pEle.innerHTML = '<strong>加粗的段落内容</strong>';
+
+            
+            spanEle.innerText = '修改后的span';
+            spanEle.style.border = '1px solid blue';
+            spanEle.style.padding = '3px';
+        }
+    </script>
+</body>
+</html>

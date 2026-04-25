@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>事件综合实验</title>
+    <style>
+        
+        .form-item {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        input {
+            padding: 5px;
+            font-size: 16px;
+        }
+        button, a {
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <form id="myForm">
+        <div class="form-item">
+            <label>用户名：</label>
+            <input type="text" id="username">
+        </div>
+        <div class="form-item">
+            <label>密　码：</label>
+            <input type="password" id="password">
+        </div>
+        <div class="form-item">
+            <button type="submit">提交</button>
+        </div>
+        <div class="form-item">
+            <a href="javascript:;" id="jumpLink">点击跳转</a>
+        </div>
+    </form>
+
+    <script>
+        // 获取元素
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const myForm = document.getElementById('myForm');
+        const jumpLink = document.getElementById('jumpLink');
+
+        
+        usernameInput.onfocus = function() {
+            this.style.backgroundColor = 'red';
+        };
+        usernameInput.onblur = function() {
+            this.style.backgroundColor = '';
+        };
+
+        passwordInput.onfocus = function() {
+            this.style.backgroundColor = 'red';
+        };
+        passwordInput.onblur = function() {
+            this.style.backgroundColor = '';
+        };
+
+        
+        myForm.onkeydown = function(e) {
+            if (e.key === 'Enter') {
+                alert('按下回车提交');
+            }
+        };
+
+       
+        myForm.onsubmit = function(e) {
+          
+            e.preventDefault();
+            alert('表单已提交');
+        };
+
+       
+        jumpLink.onclick = function() {
+            const isConfirm = confirm('确定要跳转吗？');
+            if (isConfirm) {
+               
+                location.href = 'https://www.example.com';
+            }
+        };
+    </script>
+</body>
+</html>
